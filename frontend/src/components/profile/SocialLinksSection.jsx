@@ -1,15 +1,29 @@
-
-import { FaGithub, FaGlobe, FaLinkedin } from "react-icons/fa";
-import { SiCodeforces, SiLeetcode } from "react-icons/si";
-import { Field } from "../ui";
+import { FaGithub, FaGlobe, FaLinkedin } from 'react-icons/fa';
+import { SiCodeforces, SiLeetcode } from 'react-icons/si';
+import { Field } from '../ui';
 
 export const SocialLinksSection = ({ values, onChange }) => {
   const fields = [
-    { key: "github", label: "GitHub", icon: <FaGithub />, placeholder: "GitHub profile URL" },
-    { key: "linkedin", label: "LinkedIn", icon: <FaLinkedin />, placeholder: "LinkedIn profile URL" },
-    { key: "portfolio", label: "Portfolio", icon: <FaGlobe />, placeholder: "Portfolio website" },
-    { key: "leetcode", label: "LeetCode", icon: <SiLeetcode />, placeholder: "LeetCode profile URL" },
-    { key: "codeforces", label: "Codeforces", icon: <SiCodeforces />, placeholder: "Codeforces profile URL" },
+    { key: 'github', label: 'GitHub', icon: <FaGithub />, placeholder: 'GitHub profile URL' },
+    {
+      key: 'linkedin',
+      label: 'LinkedIn',
+      icon: <FaLinkedin />,
+      placeholder: 'LinkedIn profile URL',
+    },
+    { key: 'portfolio', label: 'Portfolio', icon: <FaGlobe />, placeholder: 'Portfolio website' },
+    {
+      key: 'leetcode',
+      label: 'LeetCode',
+      icon: <SiLeetcode />,
+      placeholder: 'LeetCode profile URL',
+    },
+    {
+      key: 'codeforces',
+      label: 'Codeforces',
+      icon: <SiCodeforces />,
+      placeholder: 'Codeforces profile URL',
+    },
   ];
 
   return (
@@ -19,7 +33,7 @@ export const SocialLinksSection = ({ values, onChange }) => {
         {fields.map(({ key, label, icon, placeholder }) => (
           <Field key={key} label={label} icon={icon}>
             <input
-              value={values[key] || ""}
+              value={values[key] || ''}
               onChange={(e) => onChange(key, e.target.value)}
               placeholder={placeholder}
             />

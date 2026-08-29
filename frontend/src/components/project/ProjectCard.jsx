@@ -1,25 +1,12 @@
-import {
-  FaGithub,
-  FaExternalLinkAlt,
-  FaEdit,
-  FaTrash,
-} from "react-icons/fa";
-import { Badge, Button, Card } from "../ui";
+import { FaGithub, FaExternalLinkAlt, FaEdit, FaTrash } from 'react-icons/fa';
+import { Badge, Button, Card } from '../ui';
 
-export const ProjectCard = ({
-  project,
-  onEdit,
-  onDelete,
-}) => {
+export const ProjectCard = ({ project, onEdit, onDelete }) => {
   return (
     <Card className="group p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:shadow-[0_20px_40px_rgba(34,211,238,.08)]">
-      <h2 className="text-xl font-extrabold text-white">
-        {project.title}
-      </h2>
+      <h2 className="text-xl font-extrabold text-white">{project.title}</h2>
 
-      <p className="mt-3 leading-7 text-slate-500">
-        {project.description}
-      </p>
+      <p className="mt-3 leading-7 text-slate-500">{project.description}</p>
 
       <div className="mt-5 flex flex-wrap gap-2">
         {project.techStack?.map((tech) => (
@@ -28,7 +15,6 @@ export const ProjectCard = ({
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-
         {project.githubUrl && (
           <a
             href={project.githubUrl}
@@ -52,31 +38,24 @@ export const ProjectCard = ({
             Live Demo
           </a>
         )}
-
       </div>
 
       {(onEdit || onDelete) && (
-      <div className="mt-6 flex justify-end gap-3 border-t border-white/8 pt-4">
+        <div className="mt-6 flex justify-end gap-3 border-t border-white/8 pt-4">
+          {onEdit && (
+            <Button onClick={onEdit} variant="secondary" size="sm">
+              <FaEdit />
+              Edit
+            </Button>
+          )}
 
-        {onEdit && <Button
-          onClick={onEdit}
-          variant="secondary"
-          size="sm"
-        >
-          <FaEdit />
-          Edit
-        </Button>}
-
-        {onDelete && <Button
-          onClick={onDelete}
-          variant="danger"
-          size="sm"
-        >
-          <FaTrash />
-          Delete
-        </Button>}
-
-      </div>
+          {onDelete && (
+            <Button onClick={onDelete} variant="danger" size="sm">
+              <FaTrash />
+              Delete
+            </Button>
+          )}
+        </div>
       )}
     </Card>
   );

@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import api from "../services/api";
-import { getCurrentUserId } from "../utils/auth";
-import { Briefcase, MapPin, UserPlus } from "lucide-react";
-import { Badge, Button, Card, EmptyState, PageHeader } from "../components/ui";
-import { ProjectCard } from "../components/project/ProjectCard";
-import { ProfileAvatar } from "../components/profile/ProfileAvatar";
-import { normalizeSkills } from "../utils/skills";
+import { useCallback, useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import api from '../services/api';
+import { getCurrentUserId } from '../utils/auth';
+import { Briefcase, MapPin, UserPlus } from 'lucide-react';
+import { Badge, Button, Card, EmptyState, PageHeader } from '../components/ui';
+import { ProjectCard } from '../components/project/ProjectCard';
+import { ProfileAvatar } from '../components/profile/ProfileAvatar';
+import { normalizeSkills } from '../utils/skills';
 
 export const PublicProfile = () => {
   const { userId } = useParams();
@@ -21,29 +21,23 @@ export const PublicProfile = () => {
 
   const fetchConnectionsStatus = useCallback(async () => {
     try {
-      const response = await api.get(
-        `/connections/status/${userId}`
-      );
+      const response = await api.get(`/connections/status/${userId}`);
 
       setConnectionStatus(response.data);
-
     } catch (error) {
       console.log(error.response?.data);
     }
   }, [userId]);
 
   useEffect(() => {
-
     if (loggedInUser === userId) {
-      navigate("/profile");
+      navigate('/profile');
       return;
     }
 
     const fetchProfile = async () => {
       try {
-        const response = await api.get(
-          `/profile/user/${userId}`
-        );
+        const response = await api.get(`/profile/user/${userId}`);
 
         setProfile(response.data.profile);
       } catch (error) {
@@ -53,9 +47,7 @@ export const PublicProfile = () => {
 
     const fetchProjects = async () => {
       try {
-        const response = await api.get(
-          `/projects/user/${userId}`
-        );
+        const response = await api.get(`/projects/user/${userId}`);
 
         setProjects(response.data.projects);
       } catch (error) {
@@ -66,61 +58,47 @@ export const PublicProfile = () => {
     fetchConnectionsStatus();
     fetchProfile();
     fetchProjects();
-
   }, [fetchConnectionsStatus, loggedInUser, navigate, userId]);
-
 
   const handleConnect = async () => {
     try {
-      const response = await api.post(
-        `/connections/request/${userId}`,
-        {}
-      );
+      const response = await api.post(`/connections/request/${userId}`, {});
 
       await fetchConnectionsStatus();
 
       alert(response.data.message);
-
     } catch (error) {
-        console.log(error);
-        console.log(error.response);
-        console.log(error.response?.data);
+      console.log(error);
+      console.log(error.response);
+      console.log(error.response?.data);
 
-        alert(error.response?.data?.message || "Something went wrong");
+      alert(error.response?.data?.message || 'Something went wrong');
     }
   };
 
   const handleAccept = async () => {
     try {
-      const response = await api.put(
-        `/connections/accept/${connectionStatus.connectionId}`,
-        {}
-      );
+      const response = await api.put(`/connections/accept/${connectionStatus.connectionId}`, {});
 
       alert(response.data.message);
 
       fetchConnectionsStatus();
-
     } catch (error) {
       console.log(error.response?.data);
-      alert(error.response?.data?.message || "Something went wrong");
+      alert(error.response?.data?.message || 'Something went wrong');
     }
   };
 
   const handleReject = async () => {
     try {
-      const response = await api.put(
-        `/connections/reject/${connectionStatus.connectionId}`,
-        {}
-      );
+      const response = await api.put(`/connections/reject/${connectionStatus.connectionId}`, {});
 
       alert(response.data.message);
 
       fetchConnectionsStatus();
-
     } catch (error) {
       console.log(error.response?.data);
-      alert(error.response?.data?.message || "Something went wrong");
+      alert(error.response?.data?.message || 'Something went wrong');
     }
   };
 
@@ -138,20 +116,31 @@ export const PublicProfile = () => {
         description={profile.headline}
         actions={
           <>
-            {connectionStatus?.status === "none" && (
-              <Button onClick={handleConnect}><UserPlus size={17} /> Connect</Button>
+            {connectionStatus?.status === 'none' && (
+              <Button onClick={handleConnect}>
+                <UserPlus size={17} /> Connect
+              </Button>
             )}
-            {connectionStatus?.status === "pending" && connectionStatus?.direction === "sent" && (
-              <Button disabled variant="secondary">Request sent</Button>
+            {connectionStatus?.status === 'pending' && connectionStatus?.direction === 'sent' && (
+              <Button disabled variant="secondary">
+                Request sent
+              </Button>
             )}
-            {connectionStatus?.status === "pending" && connectionStatus?.direction === "received" && (
-              <>
-                <Button variant="success" onClick={handleAccept}>Accept</Button>
-                <Button variant="danger" onClick={handleReject}>Reject</Button>
-              </>
-            )}
-            {connectionStatus?.status === "accepted" && (
-              <Button disabled variant="secondary">Connected</Button>
+            {connectionStatus?.status === 'pending' &&
+              connectionStatus?.direction === 'received' && (
+                <>
+                  <Button variant="success" onClick={handleAccept}>
+                    Accept
+                  </Button>
+                  <Button variant="danger" onClick={handleReject}>
+                    Reject
+                  </Button>
+                </>
+              )}
+            {connectionStatus?.status === 'accepted' && (
+              <Button disabled variant="secondary">
+                Connected
+              </Button>
             )}
           </>
         }
@@ -175,10 +164,20 @@ export const PublicProfile = () => {
                 className="-mt-16 border-5 border-white"
               />
               <div className="mt-3">
-                <p className="leading-7 text-slate-500">{profile.bio || "No bio added yet."}</p>
+                <p className="leading-7 text-slate-500">{profile.bio || 'No bio added yet.'}</p>
                 <div className="mt-4 flex flex-wrap gap-3 text-sm text-slate-500">
-                  {profile.currentPosition && <span className="inline-flex items-center gap-2"><Briefcase size={16} />{profile.currentPosition}</span>}
-                  {profile.location && <span className="inline-flex items-center gap-2"><MapPin size={16} />{profile.location}</span>}
+                  {profile.currentPosition && (
+                    <span className="inline-flex items-center gap-2">
+                      <Briefcase size={16} />
+                      {profile.currentPosition}
+                    </span>
+                  )}
+                  {profile.location && (
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin size={16} />
+                      {profile.location}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -187,7 +186,10 @@ export const PublicProfile = () => {
           <section className="grid gap-4">
             <h2 className="text-xl font-black text-white">Projects</h2>
             {projects.length === 0 ? (
-              <EmptyState title="No projects found" description="This developer has not shared projects yet." />
+              <EmptyState
+                title="No projects found"
+                description="This developer has not shared projects yet."
+              />
             ) : (
               projects.map((project) => <ProjectCard key={project._id} project={project} />)
             )}

@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Plus } from "lucide-react";
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 
-import api from "../services/api";
-import { PostCard } from "../components/post/PostCard";
-import { Button, EmptyState, PageHeader } from "../components/ui";
-import { getCurrentUserId } from "../utils/auth";
+import api from '../services/api';
+import { PostCard } from '../components/post/PostCard';
+import { Button, EmptyState, PageHeader } from '../components/ui';
+import { getCurrentUserId } from '../utils/auth';
 
 export const MyPosts = () => {
   const [posts, setPosts] = useState([]);
@@ -36,7 +36,7 @@ export const MyPosts = () => {
         title="Your posts"
         description="Review, open, and manage the updates you have shared."
         actions={
-          <Button onClick={() => navigate("/")}>
+          <Button onClick={() => navigate('/')}>
             <Plus size={17} /> Create post
           </Button>
         }
@@ -44,7 +44,10 @@ export const MyPosts = () => {
 
       <div className="grid gap-4">
         {posts.length === 0 ? (
-          <EmptyState title="No posts yet" description="Posts you create from the feed will appear here." />
+          <EmptyState
+            title="No posts yet"
+            description="Posts you create from the feed will appear here."
+          />
         ) : (
           posts.map((post) => (
             <PostCard

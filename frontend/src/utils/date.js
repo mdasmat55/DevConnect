@@ -1,6 +1,6 @@
 export const formatRelativeDate = (date) => {
   if (!date) {
-    return "";
+    return '';
   }
 
   const now = new Date();
@@ -8,16 +8,16 @@ export const formatRelativeDate = (date) => {
   const seconds = Math.floor((now - then) / 1000);
 
   if (Number.isNaN(seconds)) {
-    return "";
+    return '';
   }
 
   const intervals = [
-    ["y", 31536000],
-    ["mo", 2592000],
-    ["w", 604800],
-    ["d", 86400],
-    ["h", 3600],
-    ["m", 60],
+    ['y', 31536000],
+    ['mo', 2592000],
+    ['w', 604800],
+    ['d', 86400],
+    ['h', 3600],
+    ['m', 60],
   ];
 
   for (const [label, value] of intervals) {
@@ -27,5 +27,5 @@ export const formatRelativeDate = (date) => {
     }
   }
 
-  return "now";
+  return 'now';
 };

@@ -1,45 +1,41 @@
-import { useState } from "react";
-import api from "../services/api";
-import { useNavigate } from "react-router-dom"
-import { ArrowRight, Code2 } from "lucide-react";
-import { Alert, Button, Card, Field } from "../components/ui";
+import { useState } from 'react';
+import api from '../services/api';
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Code2 } from 'lucide-react';
+import { Alert, Button, Card, Field } from '../components/ui';
 
 export const Login = () => {
-  
   const navigate = useNavigate();
 
-  const [error, setError] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [error, setError] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await api.post(
-        "/auth/login",
-        {
-          email,
-          password
-        }
-      );
+      const response = await api.post('/auth/login', {
+        email,
+        password,
+      });
 
-      setError("");
+      setError('');
 
       if (response.data.success) {
-        localStorage.setItem("token", response.data.token);
-        navigate("/");
+        localStorage.setItem('token', response.data.token);
+        navigate('/');
       }
-
     } catch (error) {
-      setError(error.response?.data?.message || "Login failed");
+      setError(error.response?.data?.message || 'Login failed');
     }
-   
   };
 
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_420px] md:items-center">
       <div>
-        <p className="text-xs font-extrabold uppercase tracking-[.08em] text-[#0a66c2]">Welcome back</p>
+        <p className="text-xs font-extrabold uppercase tracking-[.08em] text-[#0a66c2]">
+          Welcome back
+        </p>
         <h1 className="mt-3 text-5xl font-black leading-none text-white max-sm:text-4xl">
           Your developer network, minus the noise.
         </h1>
@@ -68,7 +64,7 @@ export const Login = () => {
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
-                setError("");
+                setError('');
               }}
             />
           </Field>
@@ -79,7 +75,7 @@ export const Login = () => {
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
-                setError("");
+                setError('');
               }}
             />
           </Field>
@@ -91,7 +87,7 @@ export const Login = () => {
 
         <div className="mt-5 flex items-center justify-between border-t border-white/8 pt-5 text-sm">
           <span className="text-slate-500">New here?</span>
-          <Button type="button" variant="secondary" size="sm" onClick={() => navigate("/register")}>
+          <Button type="button" variant="secondary" size="sm" onClick={() => navigate('/register')}>
             Create account
           </Button>
         </div>

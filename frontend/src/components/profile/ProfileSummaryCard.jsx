@@ -1,8 +1,8 @@
-import { Link } from "react-router-dom";
-import { MapPin, Plus } from "lucide-react";
+import { Link } from 'react-router-dom';
+import { MapPin, Plus } from 'lucide-react';
 
-import { Button, Card } from "../ui";
-import { ProfileAvatar } from "./ProfileAvatar";
+import { Button, Card } from '../ui';
+import { ProfileAvatar } from './ProfileAvatar';
 
 export const ProfileSummaryCard = ({ profile }) => {
   if (!profile) {
@@ -41,7 +41,7 @@ export const ProfileSummaryCard = ({ profile }) => {
         />
 
         <h2>{profile.user?.username}</h2>
-        <p>{profile.headline || "Developer on DevConnect"}</p>
+        <p>{profile.headline || 'Developer on DevConnect'}</p>
 
         {profile.location && (
           <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-slate-500">

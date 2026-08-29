@@ -1,44 +1,37 @@
-import { MessageCircle, ThumbsUp, Trash2 } from "lucide-react";
-import { useRef, useState } from "react";
-import api from "../../services/api";
-import { useNavigate } from "react-router-dom";
-import { Button, Card } from "../ui";
-import { ProfileAvatar } from "../profile/ProfileAvatar";
-import { formatRelativeDate } from "../../utils/date";
-import { getCurrentUserId } from "../../utils/auth";
+import { MessageCircle, ThumbsUp, Trash2 } from 'lucide-react';
+import { useRef, useState } from 'react';
+import api from '../../services/api';
+import { useNavigate } from 'react-router-dom';
+import { Button, Card } from '../ui';
+import { ProfileAvatar } from '../profile/ProfileAvatar';
+import { formatRelativeDate } from '../../utils/date';
+import { getCurrentUserId } from '../../utils/auth';
 
-export const PostCard = ({ post, onLike, onComment, onDelete }) => {
+export const PostCard = ({ post, onLike, onComment, onDelete, showDelete }) => {
   const [showComments, setShowComments] = useState(false);
   const [isLiking, setIsLiking] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const likeLockRef = useRef(false);
 
-  const [comment, setComment] = useState("");
+  const [comment, setComment] = useState('');
 
   const navigate = useNavigate();
   const currentUserId = getCurrentUserId();
-  const authorName = post.user?.username || "Developer";
+  const authorName = post.user?.username || 'Developer';
   const authorProfile = post.authorProfile;
   const authorId = post.user?._id || post.user;
   const isOwner = currentUserId && authorId === currentUserId;
   const authorHeadline =
-    authorProfile?.headline ||
-    authorProfile?.currentPosition ||
-    "Developer on DevConnect";
+    authorProfile?.headline || authorProfile?.currentPosition || 'Developer on DevConnect';
 
   const handleComment = async () => {
     try {
+      await api.post(`/posts/${post._id}/comment`, {
+        text: comment,
+      });
 
-      await api.post(
-        `/posts/${post._id}/comment`,
-        {
-          text: comment,
-        }
-      );
-
-      setComment("");
+      setComment('');
       onComment();
-
     } catch (error) {
       console.log(error.response?.data);
     }
@@ -53,14 +46,9 @@ export const PostCard = ({ post, onLike, onComment, onDelete }) => {
     setIsLiking(true);
 
     try {
-
-      await api.post(
-        `/posts/${post._id}/like`,
-        {}
-      );
+      await api.post(`/posts/${post._id}/like`, {});
 
       onLike();
-
     } catch (error) {
       console.log(error.response?.data);
     } finally {
@@ -74,7 +62,7 @@ export const PostCard = ({ post, onLike, onComment, onDelete }) => {
       return;
     }
 
-    const confirmed = window.confirm("Delete this post?");
+    const confirmed = window.confirm('Delete this post?');
 
     if (!confirmed) {
       return;
@@ -87,7 +75,7 @@ export const PostCard = ({ post, onLike, onComment, onDelete }) => {
       onDelete?.(post._id);
     } catch (error) {
       console.log(error.response?.data);
-      alert(error.response?.data?.message || "Could not delete this post");
+      alert(error.response?.data?.message || 'Could not delete this post');
     } finally {
       setIsDeleting(false);
     }
@@ -116,9 +104,7 @@ export const PostCard = ({ post, onLike, onComment, onDelete }) => {
             <span className="text-sm text-slate-500">{formatRelativeDate(post.createdAt)}</span>
           </div>
 
-          <p className="mt-0.5 line-clamp-1 text-sm text-slate-500">
-            {authorHeadline}
-          </p>
+          <p className="mt-0.5 line-clamp-1 text-sm text-slate-500">{authorHeadline}</p>
 
           {post.content && (
             <p className="mt-3 whitespace-pre-wrap leading-7 text-slate-300">{post.content}</p>
@@ -127,13 +113,15 @@ export const PostCard = ({ post, onLike, onComment, onDelete }) => {
       </div>
 
       {post.images?.length > 0 && (
-        <div className={`mt-4 grid gap-2 overflow-hidden rounded-lg border border-white/10 bg-slate-950/60 ${post.images.length === 1 ? "grid-cols-1" : post.images.length === 3 ? "grid-cols-[1.2fr_.8fr]" : "grid-cols-2"}`}>
+        <div
+          className={`mt-4 grid gap-2 overflow-hidden rounded-lg border border-white/10 bg-slate-950/60 ${post.images.length === 1 ? 'grid-cols-1' : post.images.length === 3 ? 'grid-cols-[1.2fr_.8fr]' : 'grid-cols-2'}`}
+        >
           {post.images.map((imageUrl) => (
             <img
               key={imageUrl}
               src={imageUrl}
               alt="Post attachment"
-              className={`h-45 w-full object-cover bg-slate-800 ${post.images.length === 1 ? "h-auto max-h-[520px]" : post.images.length === 3 ? "first:row-span-2" : ""}`}
+              className={`h-45 w-full object-cover bg-slate-800 ${post.images.length === 1 ? 'h-auto max-h-[520px]' : post.images.length === 3 ? 'first:row-span-2' : ''}`}
             />
           ))}
         </div>
@@ -151,10 +139,10 @@ export const PostCard = ({ post, onLike, onComment, onDelete }) => {
           </Button>
         </div>
 
-        {isOwner && (
+        {isOwner && showDelete && (
           <Button variant="danger" size="sm" onClick={handleDelete} disabled={isDeleting}>
             <Trash2 size={16} />
-            {isDeleting ? "Deleting..." : "Delete"}
+            {isDeleting ? 'Deleting...' : 'Delete'}
           </Button>
         )}
       </div>
@@ -182,7 +170,6 @@ export const PostCard = ({ post, onLike, onComment, onDelete }) => {
           </div>
         </div>
       )}
-
     </Card>
   );
 };

@@ -4,7 +4,7 @@ export const normalizeSkills = (skills = []) => {
   }
 
   return skills
-    .flatMap((skill) => String(skill).split(","))
+    .flatMap((skill) => String(skill).split(','))
     .map((skill) => skill.trim())
     .filter(Boolean);
 };

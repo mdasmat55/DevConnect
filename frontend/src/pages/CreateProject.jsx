@@ -1,38 +1,31 @@
-import { useState } from "react";
-import api from "../services/api";
-import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Rocket } from "lucide-react";
-import { Button, Card, Field, PageHeader } from "../components/ui";
+import { useState } from 'react';
+import api from '../services/api';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft, Rocket } from 'lucide-react';
+import { Button, Card, Field, PageHeader } from '../components/ui';
 
 export const CreateProject = () => {
   const navigate = useNavigate();
 
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [githubUrl, setGithubUrl] = useState("");
-  const [liveUrl, setLiveUrl] = useState("");
-  const [techStack, setTechStack] = useState("");
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [githubUrl, setGithubUrl] = useState('');
+  const [liveUrl, setLiveUrl] = useState('');
+  const [techStack, setTechStack] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
+      await api.post('/projects', {
+        title,
+        description,
+        githubUrl,
+        liveUrl,
+        techStack: techStack.split(',').map((tech) => tech.trim()),
+      });
 
-      await api.post(
-        "/projects",
-        {
-          title,
-          description,
-          githubUrl,
-          liveUrl,
-          techStack: techStack
-            .split(",")
-            .map((tech) => tech.trim())
-        }
-      );
-
-      navigate("/profile");
-
+      navigate('/profile');
     } catch (error) {
       console.log(error.response?.data);
     }
@@ -45,17 +38,14 @@ export const CreateProject = () => {
         title="Showcase your project"
         description="Share your best work and let other developers understand what you built, how it works, and where to find it."
         actions={
-          <Button variant="secondary" onClick={() => navigate("/profile")}>
+          <Button variant="secondary" onClick={() => navigate('/profile')}>
             <ArrowLeft size={17} /> Back
           </Button>
         }
       />
 
       <Card className="mx-auto max-w-3xl p-6">
-        <form
-          onSubmit={handleSubmit}
-          className="grid gap-4"
-        >
+        <form onSubmit={handleSubmit} className="grid gap-4">
           <Field label="Project title">
             <input
               type="text"
@@ -108,7 +98,6 @@ export const CreateProject = () => {
           <Button type="submit" size="lg" className="w-full">
             <Rocket size={18} /> Create Project
           </Button>
-
         </form>
       </Card>
     </div>

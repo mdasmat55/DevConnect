@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import api from "../../services/api";
-import { Button, Card } from "../ui";
-import { Image, Send, X } from "lucide-react";
+import { useEffect, useRef, useState } from 'react';
+import api from '../../services/api';
+import { Button, Card } from '../ui';
+import { Image, Send, X } from 'lucide-react';
 
 export const CreatePost = ({ onPostCreated }) => {
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState('');
   const [images, setImages] = useState([]);
   const [previews, setPreviews] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -30,9 +30,7 @@ export const CreatePost = ({ onPostCreated }) => {
 
   const removeImage = (indexToRemove) => {
     URL.revokeObjectURL(previewsRef.current[indexToRemove]);
-    setImages((currentImages) =>
-      currentImages.filter((_, index) => index !== indexToRemove)
-    );
+    setImages((currentImages) => currentImages.filter((_, index) => index !== indexToRemove));
     const nextPreviews = previewsRef.current.filter((_, index) => index !== indexToRemove);
     setPreviews(nextPreviews);
     previewsRef.current = nextPreviews;
@@ -50,30 +48,26 @@ export const CreatePost = ({ onPostCreated }) => {
 
     try {
       const formData = new FormData();
-      formData.append("content", content);
+      formData.append('content', content);
 
       images.forEach((image) => {
-        formData.append("postImages", image);
+        formData.append('postImages', image);
       });
 
-      const response = await api.post(
-        "/posts",
-        formData
-      );
+      const response = await api.post('/posts', formData);
 
       console.log(response.data);
 
-      setContent("");
+      setContent('');
       setImages([]);
       setPreviews([]);
       previewsRef.current.forEach((preview) => URL.revokeObjectURL(preview));
       previewsRef.current = [];
       if (fileInputRef.current) {
-        fileInputRef.current.value = "";
+        fileInputRef.current.value = '';
       }
 
       onPostCreated();
-
     } catch (error) {
       console.log(error.response?.data);
     } finally {
@@ -86,8 +80,15 @@ export const CreatePost = ({ onPostCreated }) => {
     <Card className="p-5">
       <form onSubmit={handleSubmit}>
         <div className="mb-4 flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300"><Send size={17} /></div>
-          <div><p className="text-sm font-bold text-white">Share a build update</p><p className="text-xs text-slate-500">A win, a lesson, or something you are working on.</p></div>
+          <div className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300">
+            <Send size={17} />
+          </div>
+          <div>
+            <p className="text-sm font-bold text-white">Share a build update</p>
+            <p className="text-xs text-slate-500">
+              A win, a lesson, or something you are working on.
+            </p>
+          </div>
         </div>
 
         <textarea
@@ -101,12 +102,11 @@ export const CreatePost = ({ onPostCreated }) => {
         {previews.length > 0 && (
           <div className="mt-3 grid grid-cols-2 gap-3">
             {previews.map((preview, index) => (
-              <div key={preview} className="relative overflow-hidden rounded-lg border border-white/10">
-                <img
-                  src={preview}
-                  alt="Post upload preview"
-                  className="h-40 w-full object-cover"
-                />
+              <div
+                key={preview}
+                className="relative overflow-hidden rounded-lg border border-white/10"
+              >
+                <img src={preview} alt="Post upload preview" className="h-40 w-full object-cover" />
                 <button
                   type="button"
                   className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/80 text-white"
@@ -134,7 +134,7 @@ export const CreatePost = ({ onPostCreated }) => {
           </label>
 
           <Button type="submit" disabled={isSubmitting || (!content.trim() && images.length === 0)}>
-            {isSubmitting ? "Posting..." : "Post"}
+            {isSubmitting ? 'Posting...' : 'Post'}
           </Button>
         </div>
       </form>

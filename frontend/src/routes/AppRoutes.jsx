@@ -1,20 +1,20 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from 'react-router-dom';
 
-import { ConnectionRequests } from "../pages/ConnectionRequests";
-import { CreateProfile } from "../pages/CreateProfile";
-import { CreateProject } from "../pages/CreateProject";
-import { EditProfilePage } from "../pages/EditProfilePage";
-import { EditProject } from "../pages/EditProject";
-import { Home } from "../pages/Home";
-import { Login } from "../pages/Login";
-import { MyConnections } from "../pages/MyConnections";
-import { MyPosts } from "../pages/MyPosts";
-import { NotFound } from "../pages/NotFound";
-import { Notifications } from "../pages/Notifications";
-import { Profile } from "../pages/Profile";
-import { PublicProfile } from "../pages/PublicProfile";
-import { Register } from "../pages/Register";
-import { SinglePost } from "../pages/SinglePost";
+import { ConnectionRequests } from '../pages/ConnectionRequests';
+import { CreateProfile } from '../pages/CreateProfile';
+import { CreateProject } from '../pages/CreateProject';
+import { EditProfilePage } from '../pages/EditProfilePage';
+import { EditProject } from '../pages/EditProject';
+import { Home } from '../pages/Home';
+import { Login } from '../pages/Login';
+import { MyConnections } from '../pages/MyConnections';
+import { MyPosts } from '../pages/MyPosts';
+import { NotFound } from '../pages/NotFound';
+import { Notifications } from '../pages/Notifications';
+import { Profile } from '../pages/Profile';
+import { PublicProfile } from '../pages/PublicProfile';
+import { Register } from '../pages/Register';
+import { SinglePost } from '../pages/SinglePost';
 
 export const AppRoutes = () => {
   return (

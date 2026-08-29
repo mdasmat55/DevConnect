@@ -1,19 +1,16 @@
-import { useCallback, useEffect, useState } from "react";
-import api from "../services/api";
-import { Inbox } from "lucide-react";
-import { Button, Card, EmptyState, PageHeader } from "../components/ui";
+import { useCallback, useEffect, useState } from 'react';
+import api from '../services/api';
+import { Inbox } from 'lucide-react';
+import { Button, Card, EmptyState, PageHeader } from '../components/ui';
 
 export const ConnectionRequests = () => {
   const [requests, setRequests] = useState([]);
 
   const fetchRequests = useCallback(async () => {
     try {
-      const response = await api.get(
-        "/connections/requests"
-      );
+      const response = await api.get('/connections/requests');
 
       setRequests(response.data.pendingRequests);
-
     } catch (error) {
       console.log(error.response?.data);
     }
@@ -25,15 +22,11 @@ export const ConnectionRequests = () => {
 
   const handleAccept = async (connectionId) => {
     try {
-      const response = await api.put(
-        `/connections/accept/${connectionId}`,
-        {}
-      );
+      const response = await api.put(`/connections/accept/${connectionId}`, {});
 
       alert(response.data.message);
 
       fetchRequests();
-
     } catch (error) {
       alert(error.response?.data?.message);
     }
@@ -41,15 +34,11 @@ export const ConnectionRequests = () => {
 
   const handleReject = async (connectionId) => {
     try {
-      const response = await api.put(
-        `/connections/reject/${connectionId}`,
-        {}
-      );
+      const response = await api.put(`/connections/reject/${connectionId}`, {});
 
       alert(response.data.message);
 
       fetchRequests();
-
     } catch (error) {
       alert(error.response?.data?.message);
     }
@@ -64,7 +53,11 @@ export const ConnectionRequests = () => {
       />
 
       {requests.length === 0 ? (
-        <EmptyState icon={Inbox} title="No connection requests" description="When another developer sends you a request, it will appear here." />
+        <EmptyState
+          icon={Inbox}
+          title="No connection requests"
+          description="When another developer sends you a request, it will appear here."
+        />
       ) : (
         <div className="grid gap-4">
           {requests.map((request) => (
@@ -77,12 +70,8 @@ export const ConnectionRequests = () => {
                   {request.sender.username?.slice(0, 1).toUpperCase()}
                 </div>
                 <div>
-                  <h2 className="font-extrabold text-white">
-                    {request.sender.username}
-                  </h2>
-                  <p className="text-sm text-slate-500">
-                    {request.sender.email}
-                  </p>
+                  <h2 className="font-extrabold text-white">{request.sender.username}</h2>
+                  <p className="text-sm text-slate-500">{request.sender.email}</p>
                 </div>
               </div>
 

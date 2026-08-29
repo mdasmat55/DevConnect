@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { Button, EmptyState } from "../components/ui";
+import { Link } from 'react-router-dom';
+import { Button, EmptyState } from '../components/ui';
 
 export const NotFound = () => {
   return (
@@ -12,5 +12,5 @@ export const NotFound = () => {
         </Link>
       }
     />
-  )
-}
+  );
+};
