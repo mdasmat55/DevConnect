@@ -20,7 +20,7 @@ export const ProjectCard = ({ project, onEdit, onDelete }) => {
             href={project.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-[34px] items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm font-bold text-slate-200 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-100"
+            className="inline-flex min-h-8.5 items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm font-bold text-slate-200 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-100"
           >
             <FaGithub />
             GitHub
@@ -32,7 +32,7 @@ export const ProjectCard = ({ project, onEdit, onDelete }) => {
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-[34px] items-center justify-center gap-2 rounded-lg border border-violet-400/80 bg-violet-500 px-3 py-1.5 text-sm font-bold text-white transition hover:bg-violet-400"
+            className="inline-flex min-h-8.5 items-center justify-center gap-2 rounded-lg border border-violet-400/80 bg-violet-500 px-3 py-1.5 text-sm font-bold text-white transition hover:bg-violet-400"
           >
             <FaExternalLinkAlt />
             Live Demo

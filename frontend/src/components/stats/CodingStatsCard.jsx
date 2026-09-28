@@ -6,9 +6,7 @@ import { Star, Users } from 'lucide-react';
 
 import api from '../../services/api';
 
-/* =========================================================
-   PLATFORM ROW
-========================================================= */
+
 
 const PlatformRow = ({ icon, label, children }) => (
   <div className="border-t border-white/10 py-5 first:border-t-0 first:pt-0">
@@ -28,9 +26,6 @@ const PlatformRow = ({ icon, label, children }) => (
   </div>
 );
 
-/* =========================================================
-   NOT LINKED
-========================================================= */
 
 const NotLinked = ({ label }) => (
   <p className="mt-1 text-xs leading-5 text-slate-500">
@@ -45,17 +40,11 @@ const NotLinked = ({ label }) => (
   </p>
 );
 
-/* =========================================================
-   ERROR
-========================================================= */
 
 const StatError = ({ message }) => (
   <p className="mt-1 text-xs leading-5 text-rose-400">{message}</p>
 );
 
-/* =========================================================
-   GITHUB
-========================================================= */
 
 const GithubStats = ({ data }) => {
   if (!data) {
@@ -96,9 +85,6 @@ const GithubStats = ({ data }) => {
   );
 };
 
-/* =========================================================
-   LEETCODE
-========================================================= */
 
 const LeetcodeStats = ({ data }) => {
   if (!data) {
@@ -133,9 +119,6 @@ const LeetcodeStats = ({ data }) => {
   );
 };
 
-/* =========================================================
-   CODEFORCES
-========================================================= */
 
 const CodeforcesStats = ({ data }) => {
   if (!data) {
@@ -161,9 +144,7 @@ const CodeforcesStats = ({ data }) => {
   );
 };
 
-/* =========================================================
-   LOADING SKELETON
-========================================================= */
+
 
 const CardSkeleton = () => (
   <div className="grid gap-5">
@@ -184,9 +165,6 @@ const CardSkeleton = () => (
   </div>
 );
 
-/* =========================================================
-   MAIN COMPONENT
-========================================================= */
 
 export const CodingStatsCard = () => {
   const [stats, setStats] = useState(null);
@@ -225,9 +203,7 @@ export const CodingStatsCard = () => {
 
   return (
     <div>
-      {/* =====================================================
-          HEADER
-      ====================================================== */}
+      
 
       <div className="mb-5">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Coding stats</p>
@@ -237,9 +213,6 @@ export const CodingStatsCard = () => {
         <p className="mt-1 text-xs text-slate-500">A quick look at your developer platforms.</p>
       </div>
 
-      {/* =====================================================
-          CONTENT
-      ====================================================== */}
 
       <div>
         {loading ? (

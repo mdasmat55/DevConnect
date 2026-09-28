@@ -120,7 +120,7 @@ export const CreatePost = ({ onPostCreated }) => {
         )}
 
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/8 pt-4">
-          <label className="inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-bold text-slate-300 transition hover:border-slate-500 hover:bg-white/10">
+          <label className="inline-flex min-h-8.5 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-bold text-slate-300 transition hover:border-slate-500 hover:bg-white/10">
             <Image size={17} />
             Add image
             <input
