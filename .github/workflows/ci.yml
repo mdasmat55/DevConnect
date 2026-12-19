@@ -62,3 +62,52 @@ jobs:
 
       - name: Verify backend syntax
         run: node --check server.js
+
+  docker-build-push:
+    name: Build and Push Docker Images
+    runs-on: ubuntu-latest
+
+    needs:
+      - frontend-ci
+      - backend-ci
+
+    # Push images only when code is pushed to dockerization.
+    # Pull requests will run CI but won't push images.
+    if: github.event_name == 'push'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and Push Backend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: |
+            mdasmat/devconnect-backend:latest
+            mdasmat/devconnect-backend:1.0
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and Push Frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: true
+          build-args: |
+            VITE_API_URL=http://localhost:5000/api
+          tags: |
+            mdasmat/devconnect-frontend:latest
+            mdasmat/devconnect-frontend:1.0
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
