@@ -1,4 +1,5 @@
 import { Profile } from "../models/profile.js";
+import { uploadToCloudinary } from "../config/cloudinaryUpload.js";
 
 const parseJsonField = (value, fallback) => {
   if (value === undefined) {
@@ -30,27 +31,26 @@ const normalizeSkills = (skills = []) => {
 export const getUserProfile = async (req, res) => {
   try {
     const profile = await Profile.findOne({
-      user: req.params.id
+      user: req.params.id,
     }).populate("user", "username email");
 
     if (!profile) {
       return res.status(404).json({
         success: false,
-        message: "Profile not found"
+        message: "Profile not found",
       });
     }
 
     return res.status(200).json({
       success: true,
-      profile
+      profile,
     });
-    
   } catch (error) {
     console.log(error);
 
     return res.status(500).json({
       success: false,
-      message: "Server error"
+      message: "Server error",
     });
   }
 };
@@ -59,23 +59,23 @@ export const createProfile = async (req, res) => {
   try {
     const userId = req.user.userId;
 
-    const {
-      headline,
-      bio,
-      location,
-      currentPosition,
-    } = req.body;
-    
+    const { headline, bio, location, currentPosition } = req.body;
+
     const skills = normalizeSkills(parseJsonField(req.body.skills, []));
 
     const socialLinks = parseJsonField(req.body.socialLinks, {});
 
-    const avatar = req.files?.avatar
-      ? req.files.avatar[0].path
+    const avatarFile = req.files?.avatar?.[0];
+    const coverImageFile = req.files?.coverImage?.[0];
+
+    const avatar = avatarFile
+      ? (await uploadToCloudinary(avatarFile.buffer, "devconnect/avatars"))
+          .secure_url
       : "";
 
-    const coverImage = req.files?.coverImage
-      ? req.files.coverImage[0].path
+    const coverImage = coverImageFile
+      ? (await uploadToCloudinary(coverImageFile.buffer, "devconnect/covers"))
+          .secure_url
       : "";
 
     const existingProfile = await Profile.findOne({
@@ -108,7 +108,6 @@ export const createProfile = async (req, res) => {
       message: "Profile created successfully",
       profile,
     });
-
   } catch (error) {
     console.log(error);
 
@@ -121,41 +120,42 @@ export const createProfile = async (req, res) => {
 
 export const updateProfile = async (req, res) => {
   try {
+    const { headline, bio, skills, location, currentPosition, socialLinks } =
+      req.body || {};
 
-    const {
-      headline,
-      bio,
-      skills,
-      location,
-      currentPosition,
-      socialLinks
-    } = req.body || {};
+    const avatarFile = req.files?.avatar?.[0];
+    const coverImageFile = req.files?.coverImage?.[0];
 
-    const avatar = req.files?.avatar
-      ? req.files.avatar[0].path
+    const avatar = avatarFile
+      ? (await uploadToCloudinary(avatarFile.buffer, "devconnect/avatars"))
+          .secure_url
       : undefined;
 
-    const coverImage = req.files?.coverImage
-      ? req.files.coverImage[0].path
+    const coverImage = coverImageFile
+      ? (await uploadToCloudinary(coverImageFile.buffer, "devconnect/covers"))
+          .secure_url
       : undefined;
 
     const userId = req.user.userId;
 
     const profile = await Profile.findOne({
-      user: userId
+      user: userId,
     });
 
     if (!profile) {
       return res.status(404).json({
         success: false,
-        message: "Profile not found"
+        message: "Profile not found",
       });
     }
 
     const updates = {
       headline,
       bio,
-      skills: skills === undefined ? undefined : normalizeSkills(parseJsonField(skills, [])),
+      skills:
+        skills === undefined
+          ? undefined
+          : normalizeSkills(parseJsonField(skills, [])),
       location,
       currentPosition,
       avatar,
@@ -174,49 +174,45 @@ export const updateProfile = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Profile updated successfully",
-      profile
+      profile,
     });
-
   } catch (error) {
     console.log(error);
 
     return res.status(500).json({
       success: false,
-      message: "Server error"
+      message: "Server error",
     });
   }
 };
 
 export const getMyProfile = async (req, res) => {
   try {
-
     const userId = req.user.userId;
 
     const profile = await Profile.findOne({
-      user: userId
+      user: userId,
     }).populate("user", "username email");
 
     if (!profile) {
       return res.status(404).json({
         success: false,
-        message: "Profile not found"
+        message: "Profile not found",
       });
     }
 
     return res.status(200).json({
       success: true,
-      profile
+      profile,
     });
-
   } catch (error) {
     console.log(error);
 
     return res.status(500).json({
       success: false,
-      message: "Server error"
+      message: "Server error",
     });
   }
-  
 };
 
 export const getProfileByUser = async (req, res) => {
@@ -224,31 +220,29 @@ export const getProfileByUser = async (req, res) => {
     const { userId } = req.params;
 
     const profile = await Profile.findOne({
-      user: userId
+      user: userId,
     }).populate("user", "username");
 
     if (!profile) {
       return res.status(404).json({
         success: false,
-        message: "Profile not found"
+        message: "Profile not found",
       });
     }
 
     return res.status(200).json({
       success: true,
-      profile
+      profile,
     });
-
   } catch (error) {
     console.log(error);
 
     return res.status(500).json({
       success: false,
-      message: "Server Error"
+      message: "Server Error",
     });
   }
 };
-
 
 export const searchUsers = async (req, res) => {
   try {
@@ -257,22 +251,19 @@ export const searchUsers = async (req, res) => {
     if (!q) {
       return res.status(400).json({
         success: false,
-        message: "Search query is required"
+        message: "Search query is required",
       });
     }
 
-    const profiles = await Profile.find()
-      .populate("user", "username");
+    const profiles = await Profile.find().populate("user", "username");
 
     const filteredProfiles = profiles.filter((profile) => {
-      const username =
-        profile.user?.username?.toLowerCase() || "";
+      const username = profile.user?.username?.toLowerCase() || "";
 
-      const headline =
-        profile.headline?.toLowerCase() || "";
+      const headline = profile.headline?.toLowerCase() || "";
 
       const skills = normalizeSkills(profile.skills).map((skill) =>
-        skill.toLowerCase()
+        skill.toLowerCase(),
       );
 
       const searchTerm = q.toLowerCase();
@@ -280,23 +271,20 @@ export const searchUsers = async (req, res) => {
       return (
         username.includes(searchTerm) ||
         headline.includes(searchTerm) ||
-        skills.some((skill) =>
-          skill.includes(searchTerm)
-        )
+        skills.some((skill) => skill.includes(searchTerm))
       );
     });
 
     return res.status(200).json({
       success: true,
-      profiles: filteredProfiles
+      profiles: filteredProfiles,
     });
-
   } catch (error) {
     console.log(error);
 
     return res.status(500).json({
       success: false,
-      message: "Server Error"
+      message: "Server Error",
     });
   }
 };
