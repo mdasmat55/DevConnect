@@ -131,6 +131,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y awscli
 
+      - name: Verify GitHub context
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF"
+          echo "Event: $GITHUB_EVENT_NAME"
+
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
